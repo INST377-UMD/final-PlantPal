@@ -1,4 +1,5 @@
 /*all API information*/
+const plants_url = `/api/plantslist`;
 const details_url = "https://perenual.com/api/v2/species/details/";
 const care_url = "https://perenual.com/api/species-care-guide-list";
 
