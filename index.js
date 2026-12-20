@@ -21,6 +21,57 @@ app.get('/', (req, res) => {
     res.sendFile('public/frontend/home.html', { root: __dirname });
 });
 
+app.get('/api/plantslist', async (req, res) => {
+    try {
+        const page = req.query.page || 1;
+
+        const url = `https://perenual.com/api/v2/species-list?key=${plantAPIKey}`;
+
+        const response = await fetch(url);
+        const result = await response.json();
+
+        res.json(result);
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: 'Unable to retrieve plants.' });
+    }
+});
+
+app.get('/api/plantscare', async (req, res) => {
+    try {
+        const page = req.query.page || 1;
+
+        const url = `https://perenual.com/api/v2/species/details/${plantAPIKey}`;
+
+        const response = await fetch(url);
+        const result = await response.json();
+
+        res.json(result);
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: 'Unable to retrieve plants.' });
+    }
+});
+
+app.get('/api/plantsguide', async (req, res) => {
+    try {
+        const page = req.query.page || 1;
+
+        const url = `https://perenual.com/api/species-care-guide-list${plantAPIKey}`;
+
+        const response = await fetch(url);
+        const result = await response.json();
+
+        res.json(result);
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: 'Unable to retrieve plants.' });
+    }
+});
+
 app.get('/profiles', async (req, res) => {
     console.log('Attempting to get all Users');
 

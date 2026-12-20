@@ -1,5 +1,5 @@
 /*all API information*/
-const species_url = "https://perenual.com/api/v2/species-list";
+const plants_url = '/api/plantslist';
 const details_url = "https://perenual.com/api/v2/species/details/";
 const care_url = "https://perenual.com/api/species-care-guide-list";
 
@@ -10,9 +10,10 @@ async function loadPlants() {
 
     /*infinite loop because we don't know how many pages there are*/
     let allPlants = [];
+    let page = 1;
     while(true) {
-        let page = 1;
-        const url = `${species_url}?key=${plantAPIKey}&indoor=1&page=${page}`;
+        
+        const url = `${plants_url}&indoor=1&page=${page}`;
 
         const response = await fetch(url);
         const result = await response.json();
@@ -32,7 +33,7 @@ async function loadPlants() {
         if (!plant.common_name) return;
         const commonName = plant.common_name.trim().toLowerCase();
         if (!Object.hasOwn(uniquePlants, commonName)) {
-            uniquePlants.set(commonName, plant.id);
+            uniquePlants.commonName = plant.id;
         }
     });
 
