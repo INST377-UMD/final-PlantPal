@@ -4,25 +4,6 @@ const species_url = "https://perenual.com/api/v2/species-list";
 const details_url = "https://perenual.com/api/v2/species/details/";
 const care_url = "https://perenual.com/api/species-care-guide-list";
 
-/*swiper setup*/
-const swiper = new Swiper(".swiper", {
-    direction: "horizontal",
-    loop: false,
-
-    pagination: {
-        el: ".swiper-pagination",
-        clickable: true
-    },
-
-    navigation: {
-        nextEl: ".swiper-button-next",
-        prevEl: ".swiper-button-prev"
-    },
-
-    observer: true,
-    observeParents: true
-});
-
 /*get the list of plants to populate dropdown*/
 async function loadPlants() {
     const dropdown = document.getElementById("type");
@@ -123,6 +104,25 @@ function findCareSection(guides, sectionType) {
     return "No additional information available.";
 
 }
+
+/*swiper setup*/
+const swiper = new Swiper(".swiper", {
+    direction: "horizontal",
+    loop: false,
+
+    pagination: {
+        el: ".swiper-pagination",
+        clickable: true
+    },
+
+    navigation: {
+        nextEl: ".swiper-button-next",
+        prevEl: ".swiper-button-prev"
+    },
+
+    observer: true,
+    observeParents: true
+});
 
 /*run straight away*/
 loadPlants();
