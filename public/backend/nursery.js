@@ -3,6 +3,12 @@ const plants_url = `/api/plantslist`;
 const details_url = "https://perenual.com/api/v2/species/details/";
 const care_url = "https://perenual.com/api/species-care-guide-list";
 
+function titleCase(str) {
+    return str.toString().toLowerCase().split(' ')
+      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(' ');
+}
+
 /*get the list of plants to populate dropdown*/
 async function loadPlants() {
     console.log("start");
@@ -50,12 +56,14 @@ async function loadPlants() {
         a.localeCompare(b)
     );
 
+    dropdown.innerHTML = '<option value="">Select your plant:</option>';
+
     let counter = 0;
     plants.forEach(plant => {
         const option = document.createElement("option");
 
         option.value = ids[counter];
-        option.textContent = plants[counter];
+        option.textContent = titleCase(plants[counter]);
 
         dropdown.appendChild(option);
 
