@@ -4,9 +4,6 @@ const species_url = "https://perenual.com/api/v2/species-list";
 const details_url = "https://perenual.com/api/v2/species/details/";
 const care_url = "https://perenual.com/api/species-care-guide-list";
 
-/*run straight away*/
-loadPlants();
-
 /*swiper setup*/
 const swiper = new Swiper(".swiper", {
     direction: "horizontal",
@@ -126,3 +123,6 @@ function findCareSection(guides, sectionType) {
     return "No additional information available.";
 
 }
+
+/*run straight away*/
+loadPlants();
