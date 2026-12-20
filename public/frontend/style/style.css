@@ -159,8 +159,22 @@ main {
   }
   .header h1 {
     width: auto;
-    margin: 0; /* Also removes default top/bottom h1 margins */
+    margin: 0; 
   }
+
+#notes {
+    width: 100%;
+    max-width: 480px;
+    min-height: 150px;
+
+    box-sizing: border-box;
+
+    resize: vertical;
+
+    padding: 10px;
+    font-family: inherit;
+    font-size: 14px;
+}
 
 /*I am so extra for no reason, this is formatting for cute plant footer*/
 .art-footer {
