@@ -13,6 +13,7 @@ app.use(express.static(__dirname + '/public'));
 //initialize
 const supabaseURL = process.env.SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_KEY;
+const plantAPIKey = process.env.PLANT_API_KEY;
 const supabase = supabaseClient.createClient(supabaseURL, supabaseKey);
 
 
