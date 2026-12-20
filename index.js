@@ -1,18 +1,24 @@
-const dotenv = require('dotenv');
 const express = require('express');
-const supabaseClient = require('@supabase/supabase-js');
 const bodyParser = require('body-parser');
+const supabaseClient = require('@supabase/supabase-js');
+const dotenv = require('dotenv');
 
 const app = express();
 const port = 3000;
 dotenv.config();
+
+app.use(bodyParser.json());
+app.use(express.static(__dirname + '/public'));
 
 //initialize
 const supabaseURL = process.env.SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_KEY;
 const supabase = supabaseClient.createClient(supabaseURL, supabaseKey);
 
-app.use(bodyParser.json);
+
+app.get('/', (req, res) => {
+    res.sendFile('public/frontend/home.html', { root: __dirname });
+});
 
 app.get('/users', async (req, res) => {
     console.log('Attempting to get all Users');
