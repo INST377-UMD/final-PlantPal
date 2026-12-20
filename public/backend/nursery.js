@@ -1,3 +1,6 @@
+/*run straight away*/
+loadPlants();
+
 /*all API information*/
 const key = process.env.PLANT_API_KEY;
 const species_url = "https://perenual.com/api/v2/species-list";
