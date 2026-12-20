@@ -26,24 +26,9 @@ app.get('/api/plantslist', async (req, res) => {
         const page = req.query.page || 1;
         const indoor = req.query.indoor || 1;
 
-        console.log("Plant API Key exists:", !!plantAPIKey);
-        console.log("Requested page:", page);
-
         const url = `https://perenual.com/api/v2/species-list?key=${plantAPIKey}&indoor=${indoor}&page=${page}`;
-
         const response = await fetch(url);
-
-        console.log("Perenual status:", response.status);
-
         const result = await response.json();
-
-        if (!response.ok) {
-            console.error("Perenual error:", result);
-
-            return res.status(response.status).json(result);
-        }
-
-        console.log("Perenual last page:", result.last_page);
 
         res.json(result);
 

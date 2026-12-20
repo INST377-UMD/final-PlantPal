@@ -15,7 +15,6 @@ async function loadPlants() {
     while(true) {
         
         const url = `${plants_url}?indoor=1&page=${page}`;
-        console.log(url);
 
         const response = await fetch(url);
         const result = await response.json();
@@ -28,14 +27,18 @@ async function loadPlants() {
         page++;
     }   
 
+    console.log(allPlants);
+
     /*remove duplicates*/
     const uniquePlants = {};
 
     allPlants.forEach(plant => {
         if (!plant.common_name) return;
         const commonName = plant.common_name.trim().toLowerCase();
+        console.log(commonName);
         if (!Object.hasOwn(uniquePlants, commonName)) {
             uniquePlants.commonName = plant.id;
+            console.log(plant.id);
         }
     });
 
