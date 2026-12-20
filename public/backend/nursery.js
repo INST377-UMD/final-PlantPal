@@ -5,6 +5,7 @@ const care_url = "https://perenual.com/api/species-care-guide-list";
 
 /*get the list of plants to populate dropdown*/
 async function loadPlants() {
+    console.log("start");
     const dropdown = document.getElementById("type");
     dropdown.innerHTML = '<option value="">Loading plants...</option>';
 
@@ -14,6 +15,7 @@ async function loadPlants() {
     while(true) {
         
         const url = `${plants_url}?indoor=1&page=${page}`;
+        console.log(url);
 
         const response = await fetch(url);
         const result = await response.json();
