@@ -5,6 +5,7 @@ const care_url = "https://perenual.com/api/species-care-guide-list";
 
 /*get the list of plants to populate dropdown*/
 async function loadPlants() {
+    console.log(`${JSON.stringify(plants_url)}`);
     const dropdown = document.getElementById("type");
     dropdown.innerHTML = '<option value="">Loading plants...</option>';
 
