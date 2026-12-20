@@ -20,10 +20,10 @@ app.get('/', (req, res) => {
     res.sendFile('public/frontend/home.html', { root: __dirname });
 });
 
-app.get('/users', async (req, res) => {
+app.get('/profiles', async (req, res) => {
     console.log('Attempting to get all Users');
 
-    const { data, error } = await supabase.from('Users').select();
+    const { data, error } = await supabase.from('Profiles').select();
 
     if (error) {
         console.log(`Error: ${JSON.stringify(error)}`);
