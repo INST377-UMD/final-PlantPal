@@ -1,0 +1,151 @@
+<html>
+    <head>
+        <title>PlantPal - Plant care helper</title>
+        <link rel="stylesheet" href="style.css">
+        <script src="weather.js" defer></script>
+        <script src="https://kit.fontawesome.com/5abfc638fc.js" crossorigin="anonymous"></script>
+    </head>
+
+    <body>
+        <nav>
+            <ul>
+            <li class="logo"><p><img src="https://cdn-icons-png.flaticon.com/512/5717/5717878.png"><br>PlantPal</p></li>
+            <li><a href="home.html"><i class="fa-regular fa-house"></i> Home</a></li>
+            <li><a href="nursery.html"><i class="fa-solid fa-seedling"></i> Nursery</a></li>
+            <li><a href="calendar.html"><i class="fa-solid fa-calendar-days"></i> Calendar</a></li>
+            <li><a class="active" href="weather.html"><i class="fa-solid fa-cloud-sun-rain"></i> Weather</a></li>
+            <li style="text-align: center">–––––––––––––––––––––</li>
+            <li><a href="about.html"><i class="fa-brands fa-readme"></i> About</a></li>
+            <li><a href="help.html"><i class="fa-solid fa-person-circle-question"></i> Help</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <div class="header">
+                <h1 style="font-family: Decoration, sans-serif;">ILovEPlanTs</h1>
+                <h1 style="font-family: Leafy, sans-serif;">Weather Forecast</h1>
+                <h1 style="font-family: Decoration, sans-serif;">ILovEPlanTs</h1>
+            </div>
+
+            <div class="box" id="locationBox">
+                <form id="locationForm" onSubmit="return getCoordinates()">
+                    <p style="font-weight: bold">Please input either your City or your Zipcode:</p>
+                  
+                    <label for="city">City:</label><br>
+                    <input style="width: 250px" type="text" id="city" name="city" class="one-required" placeholder="City, State (e.g. College Park, MD)"><br><br>
+                  
+                    <label for="zip">Zipcode:</label><br>
+                    <input style="width: 250px" type="text" id="zip" name="zip" class="one-required" placeholder="Your 5-digit zipcode (e.g. 20740)"><br><br>
+                  
+                    <p id="error-msg" style="color: red; display: none;">
+                      Please enter your city OR your zipcode before submitting!
+                    </p>
+                  
+                    <button class="button-33" type="submit">See Forecast</button>
+                  </form>
+            </div>
+
+            <h2 id="loading" style="display: none">
+                Loading your forecast...
+            </h2>
+        
+            <div id="forecast-container" style="display: none">
+        
+                <h1 id="forecast-location"></h1>
+        
+                <div id="weather-cards" class="weather-grid">
+                </div>
+
+                <button class="button-34" id="back-button">
+                    Change Location
+                </button>
+        
+            </div>
+
+            <div class="art-footer">
+                <img src="https://cdn-icons-png.flaticon.com/512/10726/10726750.png">
+                <img src="https://cdn-icons-png.flaticon.com/512/4814/4814772.png"> 
+                <img src="https://cdn-icons-png.flaticon.com/512/2516/2516987.png">
+                <img src="https://cdn-icons-png.flaticon.com/512/2224/2224889.png">
+                <img src="https://cdn-icons-png.flaticon.com/512/2972/2972108.png">
+                <img src="https://cdn-icons-png.flaticon.com/512/6453/6453497.png">
+                <img src="https://cdn-icons-png.flaticon.com/512/7599/7599153.png">
+                <img src="https://cdn-icons-png.flaticon.com/512/3227/3227712.png">
+                <img src="https://cdn-icons-png.flaticon.com/512/3968/3968264.png">
+                <img src="https://cdn-icons-png.flaticon.com/512/6670/6670771.png">
+                <img src="https://cdn-icons-png.flaticon.com/256/3968/3968145.png">
+                <img src="https://cdn-icons-png.flaticon.com/256/1035/1035912.png">
+                <img src="https://cdn-icons-png.flaticon.com/512/964/964785.png">
+                <img src="https://cdn-icons-png.flaticon.com/512/1703/1703178.png">
+                <img src="https://cdn-icons-png.flaticon.com/512/1886/1886819.png">
+                <img src="https://cdn-icons-png.flaticon.com/512/704/704721.png">
+                <img src="https://cdn-icons-png.flaticon.com/512/2470/2470011.png">
+                <img src="https://cdn-icons-png.flaticon.com/512/357/357278.png">
+                <img src="https://cdn-icons-png.flaticon.com/512/3649/3649201.png">
+                <img src="https://cdn-icons-png.flaticon.com/512/447/447903.png">
+                <img src="https://cdn-icons-png.flaticon.com/512/548/548289.png">
+                <img src="https://cdn-icons-png.flaticon.com/512/600/600491.png">
+                <img src="https://cdn-icons-png.flaticon.com/512/408/408446.png">
+                <img src="https://cdn-icons-png.flaticon.com/256/517/517622.png">
+                <img src="https://cdn-icons-png.flaticon.com/512/183/183987.png">
+                <img src="https://cdn-icons-png.flaticon.com/512/346/346235.png">
+                <img src="https://cdn-icons-png.flaticon.com/512/424/424291.png">
+            </div>
+        </main>
+    </body>
+
+    <!--when submitting location, user should input one or the other -->
+    <script>
+        document.getElementById('locationForm').addEventListener('submit', function(event) {
+          const fields = document.querySelectorAll('.one-required');
+          const isAtLeastOneFilled = Array.from(fields).some(field => field.value.trim() !== '');
+      
+          if (!isAtLeastOneFilled) {
+            event.preventDefault();
+            document.getElementById('error-msg').style.display = 'block';
+          }
+        });
+
+        document.getElementById("back-button").addEventListener("click", function() {
+        document.getElementById("forecast-container").style.display = "none";
+        document.getElementById("locationBox").style.display = "block";
+        document.getElementById("locationForm").reset();
+        });
+
+        function getCoordinates() {
+            let url = "https://api.api-ninjas.com/v1/geocoding?country=USA";
+            let lo = "";
+            const zip = document.getElementById("zip").value;
+            const city = document.getElementById("city").value;
+
+            document.getElementById("locationBox").setAttribute("style", "display: none");
+            document.getElementById("loading").setAttribute("style", "");
+
+            // Determine whether the user entered a city or zipcode
+            if (zip) {
+                lo = zip;
+                url += `&zipcode=${encodeURIComponent(zip)}`;
+            } else {
+                lo = city;
+
+                const location = city.split(",");
+
+                const cityName = location[0].trim();
+                const state = location[1].trim();
+
+                url += `&city=${cityName}&state=${state}`;
+            }
+
+            fetch(url, {headers: {"X-Api-Key": "3I4COXO9C9mxgnxW4LqG8nZDcLeHoNIkNU7uuZR3"}})
+            .then((response) => response.json())
+            .then((coords) => {
+
+            getWeather(coords[0].latitude, coords[0].longitude, lo);
+            });
+            
+            return false;
+        }
+      </script>
+
+      
+</html>

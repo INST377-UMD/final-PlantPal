@@ -1,0 +1,28 @@
+{
+  "name": "final-plantpal",
+  "version": "1.0.0",
+  "description": "Final Project for INST377",
+  "homepage": "https://github.com/INST377-UMD/final-PlantPal#readme",
+  "bugs": {
+    "url": "https://github.com/INST377-UMD/final-PlantPal/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/INST377-UMD/final-PlantPal.git"
+  },
+  "author": "Sara Chou",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "start": "nodemon -e '*'",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.1",
+    "body-parser": "^2.4.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "nodemon": "^3.1.14",
+    "usa-state-validator": "^1.0.6"
+  }
+}

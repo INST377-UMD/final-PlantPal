@@ -1,0 +1,37 @@
+const dotenv = require('dotenv');
+const express = require('express');
+const supabaseClient = require('@supabase/supabase-js');
+const bodyParser = require('body-parser');
+
+const app = express();
+const port = 3000;
+dotenv.config();
+
+//initialize
+const supabaseURL = process.env.SUPABASE_URL;
+const supabaseKey = process.env.SUPABASE_KEY;
+const supabase = supabaseClient.createClient(supabaseURL, supabaseKey);
+
+app.use(bodyParser.json);
+
+app.get('/users', async (req, res) => {
+    console.log('Attempting to get all Users');
+
+    const { data, error } = await supabase.from('Users').select();
+
+    if (error) {
+        console.log(`Error: ${JSON.stringify(error)}`);
+        res.statusCode = 500;
+        res.json({'message': 'An error occurred when attempting to retrieve your data.',});
+    } else {
+        console.log(`Received data: ${data}`);
+        res.json(data);
+    }
+
+});
+
+app.listen(port, ()=> {
+    console.log(`App is available on port: ${port}`);
+});
+
+

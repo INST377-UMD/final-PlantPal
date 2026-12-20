@@ -1,0 +1,71 @@
+<html>
+    <head>
+        <title>PlantPal - Plant care helper</title>
+        <link rel="stylesheet" href="style.css">
+        <script src="https://kit.fontawesome.com/5abfc638fc.js" crossorigin="anonymous"></script>
+    </head>
+
+    <body>
+        <nav>
+            <ul>
+            <li class="logo"><p><img src="https://cdn-icons-png.flaticon.com/512/5717/5717878.png"><br>PlantPal</p></li>
+            <li><a class="active" href="home.html"><i class="fa-regular fa-house"></i> Home</a></li>
+            <li><a href="nursery.html"><i class="fa-solid fa-seedling"></i> Nursery</a></li>
+            <li><a href="calendar.html"><i class="fa-solid fa-calendar-days"></i> Calendar</a></li>
+            <li><a href="weather.html"><i class="fa-solid fa-cloud-sun-rain"></i> Weather</a></li>
+            <li style="text-align: center">–––––––––––––––––––––</li>
+            <li><a href="about.html"><i class="fa-brands fa-readme"></i> About</a></li>
+            <li><a href="help.html"><i class="fa-solid fa-person-circle-question"></i> Help</a></li>
+            </ul>
+        </nav>
+
+        <main>
+
+        <h1>These are some different activities we can try!</h1>
+
+        <br><br>
+
+        <div class="button-container">
+            <button class="button-85" onclick="window.location.href='stocks.html';" role="button">Stocks</button>
+            <button class="button-85" onclick="window.location.href='dogs.html';" role="button">Dogs</button>
+        </div>
+
+        <br><br>
+
+        <div id="quote-box">
+            <h1>Quote of the Page Load:</h1>
+            <p id="quote"></p>
+            <p id="author"></p>
+        </div>
+
+        <br><br>
+
+        <div id="voice-instruction-box">
+            <h1>In this web page there are options to navigate using audio!</h1>
+            <p>Ensure your microphone is enabled to be able to use this feature.</p>
+            <ul>
+                <li>Navigate to a Different page
+                    <ul>
+                        <li>Say: <strong>Navigate to &lt;page&gt;</strong></li>
+                    </ul>
+                </li>
+                <li>Change the Page Color
+                    <ul>
+                        <li>Say: <strong>Change the color to &lt;color&gt;</strong></li>
+                    </ul>
+                </li>
+                <li>Say Hello Back to You!
+                    <ul>
+                        <li>Say: <strong>Hello</strong></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <div class="button-container">
+                <button class="button-87" role="button" onclick="return startStopListen(true)">Turn On Listening</button>
+                <button class="button-87" role="button" onclick="return startStopListen(false)">Turn Off Listening</button>
+            </div>
+        </div>
+    </main>
+    </body>
+</html>
