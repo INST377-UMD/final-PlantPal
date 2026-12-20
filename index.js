@@ -25,7 +25,7 @@ app.get('/api/plantslist', async (req, res) => {
     try {
         const page = req.query.page || 1;
 
-        const url = `https://perenual.com/api/v2/species-list?key=${plantAPIKey}`;
+        const url = `https://perenual.com/api/v2/species-list?key=${plantAPIKey}&indoor=${indoor}&page=${page}`;
 
         const response = await fetch(url);
         const result = await response.json();

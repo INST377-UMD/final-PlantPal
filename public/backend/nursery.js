@@ -1,11 +1,9 @@
 /*all API information*/
-const plants_url = '/api/plantslist';
 const details_url = "https://perenual.com/api/v2/species/details/";
 const care_url = "https://perenual.com/api/species-care-guide-list";
 
 /*get the list of plants to populate dropdown*/
 async function loadPlants() {
-    console.log(`${JSON.stringify(plants_url)}`);
     const dropdown = document.getElementById("type");
     dropdown.innerHTML = '<option value="">Loading plants...</option>';
 
@@ -14,7 +12,7 @@ async function loadPlants() {
     let page = 1;
     while(true) {
         
-        const url = `${plants_url}&indoor=1&page=${page}`;
+        const url = `${plants_url}?indoor=1&page=${page}`;
 
         const response = await fetch(url);
         const result = await response.json();
