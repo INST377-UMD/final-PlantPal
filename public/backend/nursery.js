@@ -12,7 +12,7 @@ async function loadPlants() {
     let allPlants = [];
     while(true) {
         let page = 1;
-        const url = `${species_url}?key=${key}&indoor=1&page=${page}`;
+        const url = `${species_url}?key=${plantAPIKey}&indoor=1&page=${page}`;
 
         const response = await fetch(url);
         const result = await response.json();
