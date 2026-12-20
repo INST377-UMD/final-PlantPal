@@ -1,11 +1,11 @@
-/*run straight away*/
-loadPlants();
-
 /*all API information*/
 const key = process.env.PLANT_API_KEY;
 const species_url = "https://perenual.com/api/v2/species-list";
 const details_url = "https://perenual.com/api/v2/species/details/";
 const care_url = "https://perenual.com/api/species-care-guide-list";
+
+/*run straight away*/
+loadPlants();
 
 /*swiper setup*/
 const swiper = new Swiper(".swiper", {
