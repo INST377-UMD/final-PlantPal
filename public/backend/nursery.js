@@ -37,7 +37,7 @@ async function loadPlants() {
         const commonName = plant.common_name.trim().toLowerCase();
         console.log(commonName);
         if (!Object.hasOwn(uniquePlants, commonName)) {
-            uniquePlants.commonName = plant.id;
+            uniquePlants[commonName] = plant.id;
             console.log(plant.id);
         }
     });
