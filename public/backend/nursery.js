@@ -32,9 +32,9 @@ async function loadPlants() {
     dropdown.innerHTML = '<option value="">Loading plants...</option>';
 
     /*infinite loop because we don't know how many pages there are*/
+    let allPlants = [];
     while(true) {
         let page = 1;
-        let allPlants = [];
         const url = `${species_url}?key=${key}&indoor=1&page=${page}`;
 
         const response = await fetch(url);
