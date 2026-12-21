@@ -208,11 +208,16 @@ function addPlantCard(plant) {
     image.className = "plant-image";
 
     /*add the plant's scientific and common names below*/
-    const scientific = document.createElement("h3");
+    const scientific = document.createElement("div");
     scientific.className = "care-section";
-    scientific.innerHTML = `<i class="fa-solid fa-seedling"></i> Plant Species: `;
+    const scientific_name = document.createElement("h3");
+    scientific_name.innerHTML = `<i class="fa-solid fa-seedling"></i> Plant Species: `;
     const name_details = document.createElement("p");
     name_details.textContent = `${titleCase(plant.common_name)} (${titleCase(plant.scientific_name)})`;
+    scientific.append(
+        scientific_name,
+        name_details
+    );
 
     /*list the basic care information along with detailed 'show more' button for all sections*/
     /*sunlight*/
@@ -304,11 +309,17 @@ function addPlantCard(plant) {
     );
 
     /*finally, user inputted notes*/
-    const notes = document.createElement("h3");
+    const notes = document.createElement("div");
+    const notes_title = document.createElement("h3");
     notes.className = "care-section";
-    notes.innerHTML = `<i class="fa-solid fa-note-sticky"></i> My Notes:`;
+    notes_title.innerHTML = `<i class="fa-solid fa-note-sticky"></i> My Notes:`;
     const notes_details = document.createElement("p");
     notes_details.textContent = `${plant.notes}`;
+
+    notes.append(
+        notes_title,
+        notes_details
+    );
 
     // Delete button.
     const deleteButton = document.createElement("button");

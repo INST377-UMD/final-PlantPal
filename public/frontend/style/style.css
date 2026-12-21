@@ -250,6 +250,11 @@ main {
     border-bottom: 1px solid #bbffa8;
 }
 
+.info-section {
+    margin: 15px 0;
+    padding: 10px;
+}
+
 .header {
     margin-bottom: 30px;
     display: flex;
