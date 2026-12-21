@@ -103,7 +103,7 @@ const plantSchedule = Schedule(
     document.getElementById("plantSchedule"),
     {
         type: "week",
-        weekly: false,
+        weekly: true,
         value: '2026-12-21',
         grid: 30,
         data: []
