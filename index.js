@@ -54,11 +54,13 @@ app.get('/api/plantsdetails/:speciesID', async (req, res) => {
         const response = await fetch(url);
         const result = await response.json();
 
-        res.json(result);
+        res.status(response.status).json(result);
 
     } catch (error) {
-        console.error(error);
-        res.status(500).json({ message: 'Unable to retrieve plants.' });
+        console.error("Details API error:", error);
+        res.status(500).json({
+            message: "Unable to retrieve plant details."
+        });
     }
 });
 /*three*/
