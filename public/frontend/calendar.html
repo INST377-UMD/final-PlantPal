@@ -26,20 +26,90 @@
         </nav>
 
         <main>
-            <h1>Plant Care Calendar</h1>
-            <p>Keep track of upcoming care tasks.</p>
+            <div class="header">
+                <h1 style="font-family: Decoration, sans-serif;">ILovEPlanTs</h1>
+                <h1 style="font-family: Leafy, sans-serif;">Plant Care Calendar</h1>
+                <h1 style="font-family: Decoration, sans-serif;">ILovEPlanTs</h1>
+            </div>
+
+            <button class="button-34" id="back-button">
+                Add Task
+            </button>
+
+            <h2 id="loading" style="display: none;">
+                Adding Your Task...
+            </h2>
     
             <section class="calendar-container">
                 <h2>Weekly Schedule</h2>
     
-                <div id="plant-schedule"></div>
+                <div id="plantSchedule"></div>
             </section>
     
-            <section class="upcoming-tasks">
+            <section class="upcomingTasks">
                 <h2>Upcoming Tasks</h2>
     
                 <p>Your upcoming plant-care tasks will appear here.</p>
             </section>
+
+            <div class="box" id="taskBox" style="display: none;">
+                <h2>Add a Plant Care Task</h2>
+
+                <form id="taskForm" onSubmit="return doTask()">
+
+                    <label for="plantSelect">Select Plant:</label>
+                    <select id="plantSelect" required>
+                        <option value="">Choose a plant</option>
+                    </select>
+
+                    <label for="taskCategory">Task Category:</label>
+                    <select id="taskCategory" required>
+                        <option value="">Choose a task category</option>
+                        <option value="watering">Watering</option>
+                        <option value="pruning">Pruning</option>
+                        <option value="repotting">Repotting</option>
+                        <option value="fertilizing">Fertilizing</option>
+                        <option value="pest control">Pest Control</option>
+                        <option value="general care">General Care</option>
+                    </select>
+
+                    <label for="taskName">Task Name:</label>
+                    <input type="text" id="taskName" placeholder="Ex: Water Snake Plant" required>
+
+                    <label for="dueDate">Due Date:</label>
+                    <input type="date" id="dueDate" required>
+
+                    <label for="taskNotes">Notes (Optional):</label>
+                    <textarea id="taskNotes" placeholder="Additional instructions..."></textarea>
+
+                    <button type="submit" class="button-33">Add Task</button>
+
+                </form>
+
+                <p id="taskMessage"></p>
+            </div>
+
         </main>
     </body>
+
+    <script>
+        document.getElementById("back-button").addEventListener("click", function() {
+            document.getElementById("taskBox").style.display = "block";
+            document.getElementById("taskForm").reset();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        function doTask() {
+            document.getElementById("taskBox").setAttribute("style", "display: none");
+            document.getElementById("loading").setAttribute("style", "");
+
+            addTask();
+
+            return false;
+        }
+      </script>
+
 </html>

@@ -19,6 +19,7 @@ PlantPal is a web application designed to help plant enjoyers of varying skill l
 - Node.js
 - Express
 - Supabase
+- font-awesome.js
 - Calendar.js
 - Swiper.js
 

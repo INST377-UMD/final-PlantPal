@@ -210,6 +210,102 @@ app.delete('/plants/:id', async (req, res) => {
 
 });
 
+/*this is for editing supabase, post, delete, get CALENDAR*/
+/*get*/
+app.get('/task', async (req, res) => {
+    try {
+        const { data, error } = await supabase
+            .from('tasks')
+            .select('*')
+            .order('created_at', { ascending: true });
+
+        if (error) throw error;
+
+        res.json(data);
+
+    } catch (error) {
+
+        console.error(error);
+
+        res.status(500).json({
+            message: "Unable to retrieve saved tasks."
+        });
+    }
+});
+/*post*/
+app.post('/task', async (req, res) => {
+
+    try {
+        const task = req.body;
+
+        const { data, error } = await supabase
+            .from('tasks')
+            .insert([{
+                plant_id: task.plant_id,
+                task_category: task.category,
+                task_name: task.name,
+                due_date: task.due_date,
+                complete: task.complete,
+                notes: task.notes,
+                uid: null /*i havent done login yet since im the only one using it lol*/
+            }])
+            .select();
+
+        if (error) throw error;
+
+        res.status(201).json(data[0]);
+
+    } catch (error) {
+
+        console.error(error);
+
+        res.status(500).json({
+            message: "Unable to save task.",
+            error: error.message,
+            details: error.details,
+            hint: error.hint,
+            code: error.code
+        });
+
+    }
+
+});
+/*delete*/
+app.delete('/task/:id', async (req, res) => {
+
+    try {
+
+        const id = req.params.id;
+
+        if (!/^\d+$/.test(id)) {
+            return res.status(400).json({
+                message: "Invalid task ID."
+            });
+        }
+
+        const { error } = await supabase
+            .from('task')
+            .delete()
+            .eq('id', id);
+
+        if (error) throw error;
+
+        res.json({
+            message: "Task successfully deleted."
+        });
+
+    } catch (error) {
+
+        console.error(error);
+
+        res.status(500).json({
+            message: "Unable to delete task."
+        });
+
+    }
+
+});
+
 app.listen(port, () => {
     console.log(`App is available on port: ${port}`);
   });

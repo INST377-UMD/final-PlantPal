@@ -106,6 +106,7 @@ The frontend also uses:
 
 | Calendar.js | Displays a 7 day calendar as well as a list of upcoming tasks |
 | Swiper.js | Creates the favorites image carousel |
+| font-awesome.js | Icons to be used for page navigation and information output |
 
 ## 7. API Documentation
 
