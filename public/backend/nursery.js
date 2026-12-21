@@ -210,7 +210,7 @@ function addPlantCard(plant) {
 
     /*add the plant's scientific and common names below*/
     const scientific = document.createElement("p");
-    scientific.textContent = `${plant.common_name} (${plant.scientific_name})`;
+    scientific.textContent = `${titleCase(plant.common_name)} (${titleCase(plant.scientific_name)})`;
 
     /*list the basic care information along with detailed 'show more' button for all sections*/
     /*sunlight*/
