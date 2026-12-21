@@ -210,7 +210,9 @@ function addPlantCard(plant) {
     /*add the plant's scientific and common names below*/
     const scientific = document.createElement("h3");
     scientific.className = "care-section";
-    scientific.innerHTML = `<i class="fa-solid fa-seedling"></i> Plant Species: ${titleCase(plant.common_name)} (${titleCase(plant.scientific_name)})`;
+    scientific.innerHTML = `<i class="fa-solid fa-seedling"></i> Plant Species: `;
+    const name_details = document.createElement("p");
+    name_details.textContent = `${titleCase(plant.common_name)} (${titleCase(plant.scientific_name)})`;
 
     /*list the basic care information along with detailed 'show more' button for all sections*/
     /*sunlight*/
@@ -218,7 +220,7 @@ function addPlantCard(plant) {
     sunlightSection.className = "care-section";
     const sunlightText = document.createElement("p");
     const sunlightLabel = document.createElement("h3");
-    sunlightLabel.innerHTML = '<i class="fa-solid fa-sun"></i> Sunlight Requirements';
+    sunlightLabel.innerHTML = '<i class="fa-solid fa-sun"></i> Sunlight Requirements:';
     sunlightText.textContent = plant.sunlight;
 
     const sunlightDetails = document.createElement("p");
@@ -247,7 +249,7 @@ function addPlantCard(plant) {
     waterSection.className = "care-section";
     const waterText = document.createElement("p");
     const waterLabel = document.createElement("h3");
-    waterLabel.innerHTML = '<i class="fa-solid fa-droplet"></i> Watering Requirements';
+    waterLabel.innerHTML = '<i class="fa-solid fa-droplet"></i> Watering Requirements:';
     waterText.textContent = plant.watering;
 
     const waterDetails = document.createElement("p");
@@ -276,7 +278,7 @@ function addPlantCard(plant) {
     pruneSection.className = "care-section";
     const pruneText = document.createElement("p");
     const pruneLabel = document.createElement("h3");
-    pruneLabel.innerHTML = '<i class="fa-solid fa-scissors"></i> Pruning Requirements';
+    pruneLabel.innerHTML = '<i class="fa-solid fa-scissors"></i> Pruning Requirements:';
     pruneText.textContent = plant.pruning;
 
     const pruneDetails = document.createElement("p");
@@ -304,7 +306,9 @@ function addPlantCard(plant) {
     /*finally, user inputted notes*/
     const notes = document.createElement("h3");
     notes.className = "care-section";
-    notes.innerHTML = `<i class="fa-solid fa-note-sticky"></i> My Notes: ${plant.notes}`;
+    notes.innerHTML = `<i class="fa-solid fa-note-sticky"></i> My Notes:`;
+    const notes_details = document.createElement("p");
+    notes_details.textContent = `${plant.notes}`;
 
     // Delete button.
     const deleteButton = document.createElement("button");

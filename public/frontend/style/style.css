@@ -155,6 +155,7 @@ main {
     width: 80%;
     max-width: 750px;
     padding: 20px 55px 45px;
+    padding-bottom: 400px;
     box-sizing: border-box;
     position: relative;
 }
