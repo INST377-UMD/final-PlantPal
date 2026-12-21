@@ -192,6 +192,7 @@ main {
     color: #007444;
     border: 3px solid #04AA6D;
     border-radius: 15px;
+    padding-top: 40px;
     padding: 15px;
     text-align: center;
     font-family: Georgia, 'Times New Roman', Times, serif;
