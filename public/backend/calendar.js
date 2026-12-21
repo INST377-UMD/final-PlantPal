@@ -100,12 +100,12 @@ function getToday() {
 
 console.log("Today's date:", getToday());
 console.log("Browser date:", new Date().toString());
-// Create the weekly calendar
+/*initialize calendar*/
 const plantSchedule = Schedule(
     document.getElementById("plantSchedule"),
     {
         type: "week",
-        value: getToday(),
+        value: '2026-12-21',
         grid: 30,
         data: []
     }
