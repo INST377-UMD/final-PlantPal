@@ -219,7 +219,7 @@ function addPlantCard(plant) {
     sunlightText.textContent = plant.sunlight;
 
     const sunlightDetails = document.createElement("p");
-    sunlightDetails.textContent = plant.care.sunlight;
+    sunlightDetails.textContent = plant.care_detailed.sunlight;
     sunlightDetails.style.display = "none";
 
     const sunlightButton = document.createElement("button");
@@ -244,7 +244,7 @@ function addPlantCard(plant) {
     waterText.textContent = plant.watering;
 
     const waterDetails = document.createElement("p");
-    waterDetails.textContent = plant.care.watering;
+    waterDetails.textContent = plant.care_detailed.watering;
     waterDetails.style.display = "none";
 
     const waterButton = document.createElement("button");
@@ -269,7 +269,7 @@ function addPlantCard(plant) {
     pruneText.textContent = plant.pruning;
 
     const pruneDetails = document.createElement("p");
-    pruneDetails.textContent = plant.care.pruning;
+    pruneDetails.textContent = plant.care_detailed.pruning;
     pruneDetails.style.display = "none";
 
     const pruneButton = document.createElement("button");
@@ -296,7 +296,7 @@ function addPlantCard(plant) {
     // Delete button.
     const deleteButton = document.createElement("button");
     deleteButton.type = "button";
-    deleteButton.className = "button-34";
+    deleteButton.className = "button-28";
     deleteButton.textContent = "Remove Plant";
 
     deleteButton.addEventListener("click", async () => {
@@ -314,10 +314,7 @@ function addPlantCard(plant) {
             }
 
             /*remove the actual card*/
-            const index = swiper.slides.indexOf(slide);
-            if (index !== -1) {
-                swiper.removeSlide(index);
-            }
+            swiper.removeSlide(swiper.slides.indexOf(slide));
         } catch (error) {
             console.error(error);
             alert("Unable to delete plant.");

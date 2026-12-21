@@ -5,8 +5,8 @@
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"/>
         <script src="/frontend/footer.js" defer></script>
         <script src="https://kit.fontawesome.com/5abfc638fc.js" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js" defer></script>
         <script src="/backend/nursery.js" defer></script>
-        <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
     </head>
 
     <body>
@@ -63,19 +63,10 @@
             <h2 id="loading" style="display: none">
                 Adding Your Plant...
             </h2>
-        
-            <div id="forecast-container" style="display: none">
-        
-                <h1 id="forecast-location"></h1>
-        
-                <div id="weather-cards" class="weather-grid">
-                </div>
 
-                <button class="button-34" id="back-button">
-                    Add new plant
-                </button>
-        
-            </div>
+            <button class="button-34" id="back-button">
+                Add Plant
+            </button>
         </main>
     </body>
 
@@ -88,7 +79,7 @@
         function doPlants() {
             document.getElementById("plantBox").setAttribute("style", "display: none");
             document.getElementById("loading").setAttribute("style", "");
-            
+
             addPlant();
 
             return false;
