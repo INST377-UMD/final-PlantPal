@@ -104,8 +104,7 @@ const plantSchedule = Schedule(
     {
         type: "week",
         weekly: false,
-        startOfWeekDay: 1,
-        value: getToday(),
+        value: new Date(2026, 11, 21),
         grid: 30,
         data: []
     }
