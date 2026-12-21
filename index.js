@@ -1,5 +1,6 @@
 const express = require('express');
 const bodyParser = require('body-parser');
+const swiper = require('swiper');
 const supabaseClient = require('@supabase/supabase-js');
 const dotenv = require('dotenv');
 
