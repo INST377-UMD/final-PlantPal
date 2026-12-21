@@ -142,8 +142,8 @@ async function loadHomeWeather() {
 
         // Display today's weather
         weatherSummary.innerHTML = `
-            <h3>${day}</h3>
-            <p>${monthDay}</p>
+            <h3>Today</h3>
+            <p>${getToday()}</p>
 
             <i class="fa-solid ${icon} weather-icon"></i>
 
@@ -196,6 +196,17 @@ function getWeatherIcon(code) {
     }
 
     return "fa-cloud";
+}
+
+/*get today in correct format*/
+function getToday() {
+    const today = new Date();
+
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
 }
 
 
