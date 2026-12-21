@@ -355,12 +355,10 @@ function addPlantCard(plant) {
         heading,
         image,
         scientific,
-        name_details,
         sunlightSection,
         waterSection,
         pruneSection,
         notes,
-        notes_details,
         deleteButton
     );
 
