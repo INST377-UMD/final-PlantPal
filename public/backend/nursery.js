@@ -43,7 +43,7 @@ async function loadPlants() {
     let page = 1;
     while(true) {
         
-        const url = `${plants_url}?indoor=1&page=${page}`;
+        const url = `${plants_url}?page=${page}`;
 
         const response = await fetch(url);
         const result = await response.json();
@@ -100,19 +100,18 @@ loadPlants();
 
 /*literally just a call to the api again but to get the specific care details of the selected plant*/
 async function getPlantDetails(speciesID) {
-
-    const response = await fetch(`${details_url}${speciesID}`);
+    const url = `${details_url}${speciesID}`;
+    const response = await fetch(url);
     return await response.json();
-
 }
 
 /*same thing, another call to the api to get more SPECIFIC care guide to 'show more'*/
 async function getCareGuide(speciesID) {
-
-    const response = await fetch(`${guide_url}${speciesID}`);
+    const url = `${guide_url}${speciesID}`;
+    const response = await fetch(url);
     const result = await response.json();
 
-    return result.data || [];
+    return result.data;
 }
 
 /*this is the meat of this function, it takes all the data, creates a card for your plant, and adds it to the swiper*/
