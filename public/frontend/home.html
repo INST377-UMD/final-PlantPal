@@ -3,6 +3,7 @@
         <title>PlantPal - Plant care helper</title>
         <link rel="stylesheet" href="/frontend/style/style.css">
         <script src="/frontend/footer.js" defer></script>
+        <script src="/backend.home.js" defer></script>
         <script src="https://kit.fontawesome.com/5abfc638fc.js" crossorigin="anonymous"></script>
     </head>
 
@@ -21,6 +22,53 @@
         </nav>
 
         <main>
+        <div class="header">
+            <h1 style="font-family: Decoration, sans-serif;">ILovEPlanTs</h1>
+            <h1 style="font-family: Leafy, sans-serif;">Home</h1>
+            <h1 style="font-family: Decoration, sans-serif;">ILovEPlanTs</h1>
+        </div>
+
+        <!-- Weather tile -->
+        <section class="dashboard-card weather-card">
+            <div class="card-heading">
+                <i class="fa-solid fa-cloud-sun"></i>
+                <h2>Today's Weather</h2>
+            </div>
+
+            <div id="weatherSummary">
+                <p>Weather information will appear here.</p>
+            </div>
+            <a href="/frontend/weather.html">View the forecast</a>
+        </section>
+
+        <!-- Nursery tile -->
+        <section class="dashboard-card nursery-card">
+            <div class="card-heading">
+                <i class="fa-solid fa-seedling"></i>
+                <h2>My Nursery</h2>
+            </div>
+
+            <p class="summary-number" id="plantCount">Loading...</p>
+            <p>Plants in your collection</p>
+
+            <a href="/frontend/nursery.html">View my plants</a>
+        </section>
+
+        <!-- Upcoming tasks tile -->
+        <section class="dashboard-card tasks-card">
+            <div class="card-heading">
+                <i class="fa-solid fa-calendar-check"></i>
+                <h2>Upcoming Tasks</h2>
+                <span>This week</span>
+            </div>
+
+            <div id="upcomingTasks">
+                <p>Loading your tasks...</p>
+            </div>
+
+            <a href="/frontend/calendar.html">View my calendar</a>
+        </section>
+
         </main>
     </body>
 </html>
