@@ -164,7 +164,11 @@ app.post('/plant', async (req, res) => {
         console.error(error);
 
         res.status(500).json({
-            message: "Unable to save plant."
+            message: "Unable to save plant.",
+            error: error.message,
+            details: error.details,
+            hint: error.hint,
+            code: error.code
         });
 
     }
