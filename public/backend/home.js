@@ -1,4 +1,3 @@
-
 const plant_url = "/plant";
 const task_url = "/task";
 
