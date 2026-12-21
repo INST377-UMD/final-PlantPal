@@ -1,12 +1,12 @@
-const latitude = localStorage.getItem("weatherLatitude");
-const longitude = localStorage.getItem("weatherLongitude");
-const location = localStorage.getItem("weatherLocation");
+window.addEventListener("load", () => {
+    const latitude = localStorage.getItem("weatherLatitude");
+    const longitude = localStorage.getItem("weatherLongitude");
+    const location = localStorage.getItem("weatherLocation");
 
-if (!latitude || !longitude) {
-    return;
-} else {
-    getWeather(latitude, longitude, location);
-}
+    if (latitude && longitude && location) {
+        getWeather(latitude, longitude, location);
+    }
+});
 
 
 async function getWeather(latitude, longitude, location) {

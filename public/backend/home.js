@@ -2,9 +2,6 @@ const plant_url = "/plant";
 const task_url = "/task";
 
 window.onload = loadDashboard;
-window.addEventListener("load", function() {
-    localStorage.clear();
-});
 
 async function loadDashboard() {
     await Promise.all([
