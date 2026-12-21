@@ -34,7 +34,6 @@ function titleCase(str) {
 
 /*get the list of plants to populate dropdown*/
 async function loadPlants() {
-    console.log("start");
     const dropdown = document.getElementById("type");
     dropdown.innerHTML = '<option value="">Loading plants...</option>';
 
@@ -55,8 +54,6 @@ async function loadPlants() {
         }
         page++;
     }   
-
-    console.log(allPlants);
 
     /*remove duplicates*/
     const uniquePlants = {};
