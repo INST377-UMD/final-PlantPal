@@ -4,6 +4,7 @@ window.addEventListener("load", () => {
     const location = localStorage.getItem("weatherLocation");
 
     if (latitude && longitude && location) {
+        document.getElementById("locationBox").setAttribute("style", "display: none");
         getWeather(latitude, longitude, location);
     }
 });
