@@ -7,7 +7,7 @@ PlantPal is a web application designed to help plant enjoyers of varying skill l
 ## Features
 
 - View weather forecast for your area for the next 7 days.
-- Add plants to your virtual 'nursery'.  Care information will auto populate (watering, pruning, sunlight needs.
+- Add plants to your virtual 'nursery'.  Care information will auto populate watering, pruning, sunlight needs.
 - View all the plants in your nursery via a swiper containing 'cards' with each plant's name, photo, and information.
 - View a calendar for the next month containing events for each 'care-task'
 
@@ -54,4 +54,4 @@ PlantPal is designed for modern desktop and mobile browsers, including (but not 
 
 ## Developer Manual
 
-For installation instructions, API documentation, testing procedures, known issues, and future improvements, see the Developer Manual.
+For installation instructions, API documentation, testing procedures, known issues, and future improvements, see the Developer Manual in docs.

@@ -77,7 +77,6 @@ SUPABASE_KEY=your_supabase_key
 PLANT_API_KEY=your_api_key
 
 
-
 ## 5. Running the Application
 
 Start the server using:
@@ -88,31 +87,26 @@ npm start
 Open the application in a browser:
 http://localhost:3000
 
-The development script can also be used:
-
-   bash
-npm run dev
-
 ## 6. Dependencies
 
 The project uses the following npm dependencies:
 
-| Express | Creates the backend server and API routes |
-| Supabase JS | Connects the backend to the Supabase database |
-| dotenv | Loads environment variables |
-| Nodemon | Restarts the server during development |
+Express: Creates the backend server and API routes 
+Supabase JS: Connects the backend to the Supabase database 
+dotenv: Loads environment variables 
+Nodemon: Restarts the server during development 
 
 The frontend also uses:
 
-| Calendar.js | Displays a 7 day calendar as well as a list of upcoming tasks |
-| Swiper.js | Creates the favorites image carousel |
-| font-awesome.js | Icons to be used for page navigation and information output |
+Calendar.js: Displays a 7 day calendar as well as a list of upcoming tasks 
+Swiper.js: Creates the favorites image carousel
+font-awesome.js: Icons to be used for page navigation and information output
 
 ## 7. API Documentation
 
-PlantPal uses API routes to retrieve plant information, save plants to Supabase, and manage the user's plant collection. The backend communicates with the Perenual API for plant information and Supabase for saved plant records.
+PlantPal uses API routes to retrieve plant/task information, save plants/tasks to Supabase, and manage the user's plant collection and calendar. The backend communicates with the Perenual API for plant information and Supabase for saved plant/task records.
 
-The documentation below covers the plant-related routes. Weather information is retrieved directly from Open-Meteo and a geocoding API by the frontend, rather than through the PlantPal backend routes.
+The documentation below covers the plant/task-related routes. Weather information is retrieved directly from Open-Meteo and a geocoding API by the frontend, rather than through the PlantPal backend routes.
 
 ### **GET /api/plantslist**
 
@@ -404,6 +398,7 @@ The following manual tests can be used to verify application functionality.
 - Supabase must be configured correctly for plant nursery functionality to work.
 - The project currently requires automated testing and is not automated.
 - Calendar.js has an issue with the date rendering.  Weekdays show up on the correct columns but the day number is incorrect (it is skewed up one).  This is a bug in calendar.js and can be 'fixed' by electing not to display the day number.
+- Deleting a plant from supabase could cause issues if there are tasks in the calendar with that plant
 
 ## 11. Future Improvements
 
@@ -417,3 +412,4 @@ Potential improvements for future developers include:
 - Incorporate weather into calendar functionality (ex. 'Rain expected, move plants outside)
 - Improve the mobile layout and user experience, this application is catered to web users.
 - Improve error handling for cases where various calls fail.
+- Account for cases where users delete a plant that already has tasks assigned to it

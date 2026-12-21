@@ -98,7 +98,7 @@ function getToday() {
     return `${year}-${month}-${day}`;
 }
 
-/*initialize calendar*/
+/*initialize calendar idk why calendar.js sux*/
 const plantSchedule = Schedule(
     document.getElementById("plantSchedule"),
     {
@@ -111,7 +111,7 @@ const plantSchedule = Schedule(
 );
 
 
-/*category colors*/
+/*category colors for formatting*/
 const categoryColors = {
     "watering": "#3B82F6",
     "pruning": "#16A34A",
@@ -121,7 +121,6 @@ const categoryColors = {
     "general care": "#64748B"
 };
 
-/*store these to use in multiple places*/
 let savedTasks = [];
 let savedPlants = [];
 

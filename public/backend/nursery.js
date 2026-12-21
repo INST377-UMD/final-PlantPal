@@ -314,7 +314,7 @@ function addPlantCard(plant) {
         notes_details
     );
 
-    // Delete button.
+    /*deled*/
     const deleteButton = document.createElement("button");
     deleteButton.type = "button";
     deleteButton.className = "button-28";
@@ -403,4 +403,5 @@ async function loadPlantData() {
     }
 }
 
+/*its good to have all your bases covered lol I didn't realize i already did this but im scared to delet it in case it breaks*/
 window.onload = loadPlantData;

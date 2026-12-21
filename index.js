@@ -86,7 +86,7 @@ app.get('/api/plantsguide/:speciesID', async (req, res) => {
     }
 });
 
-/*
+/* NOT DOING LOGIN STUFF ILL ADD LTAER BUT RN ITS JUST ME USING IT
 app.get('/profiles', async (req, res) => {
     console.log('Attempting to get all Users');
 

@@ -1,6 +1,8 @@
+/*more backend save urls hip hip hooray*/
 const plant_url = "/plant";
 const task_url = "/task";
 
+/*setup immediately*/
 window.onload = loadDashboard;
 
 async function loadDashboard() {
@@ -106,6 +108,7 @@ async function loadUpcomingTasks() {
     }
 }
 
+/*get weather in the most confoluted way ever bc im slow*/
 async function loadHomeWeather() {
     const latitude = localStorage.getItem("weatherLatitude");
     const longitude = localStorage.getItem("weatherLongitude");
@@ -171,7 +174,7 @@ async function loadHomeWeather() {
     }
 }
 
-/*so unbelievably inefficient and useless*/
+/*so unbelievably inefficient and useless, same funciton from other */
 function getWeatherIcon(code) {
     if (code === 0) {
         return "fa-sun";

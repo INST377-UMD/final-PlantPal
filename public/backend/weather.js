@@ -82,12 +82,14 @@ async function getWeather(latitude, longitude, location) {
         container.appendChild(card);
     }
 
+/*hide/reveal stuff*/
     document.getElementById("loading").setAttribute("style", "display: none");
     document.getElementById("forecast-location").innerHTML = `Forecast for ${location}`;
     document.getElementById("forecast-container").setAttribute("style", "");
     return false;
 }
 
+/*per examining NOAA weathercode chart*/
 function getWeatherIcon(code) {
     if (code === 0) {
         return "fa-sun";
