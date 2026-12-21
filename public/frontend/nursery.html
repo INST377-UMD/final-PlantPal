@@ -1,6 +1,6 @@
 <html>
     <head>
-        <title>PlantPal - Plant care helper</title>
+        <title>PlantPal - Nursery</title>
         <link rel="stylesheet" href="/frontend/style/style.css">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"/>
         <script src="/frontend/footer.js" defer></script>
@@ -74,6 +74,10 @@
         document.getElementById("back-button").addEventListener("click", function() {
             document.getElementById("plantBox").style.display = "block";
             document.getElementById("plantForm").reset();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
         });
 
         function doPlants() {

@@ -1,7 +1,11 @@
 <html>
     <head>
-        <title>PlantPal - Plant care helper</title>
+        <title>PlantPal - Calendar</title>
         <link rel="stylesheet" href="/frontend/style/style.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@calendarjs/ce/dist/style.min.css">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Material+Icons">
+        <script src="https://cdn.jsdelivr.net/npm/lemonadejs/dist/lemonade.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/@calendarjs/ce/dist/index.min.js"></script>
         <script src="/frontend/footer.js" defer></script>
         <script src="https://kit.fontawesome.com/5abfc638fc.js" crossorigin="anonymous"></script>
         <script src="/backend/calendar.js" defer></script>
@@ -22,8 +26,20 @@
         </nav>
 
         <main>
-
+            <h1>Plant Care Calendar</h1>
+            <p>Keep track of upcoming care tasks.</p>
     
+            <section class="calendar-container">
+                <h2>Weekly Schedule</h2>
+    
+                <div id="plant-schedule"></div>
+            </section>
+    
+            <section class="upcoming-tasks">
+                <h2>Upcoming Tasks</h2>
+    
+                <p>Your upcoming plant-care tasks will appear here.</p>
+            </section>
         </main>
     </body>
 </html>
