@@ -199,7 +199,7 @@ function addPlantCard(plant) {
 
     /*heading is the nickname given*/
     const heading = document.createElement("h2");
-    heading.innerHTML = `<i class="fa-solid fa-leaf"></i> ${plant.nickname}`;
+    heading.textContent = `${plant.nickname}`;
 
     /*image should be directly below and will be the focal point of the card*/
     const image = document.createElement("img");
