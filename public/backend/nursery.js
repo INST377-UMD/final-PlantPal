@@ -64,10 +64,8 @@ async function loadPlants() {
     allPlants.forEach(plant => {
         if (!plant.common_name) return;
         const commonName = plant.common_name.trim().toLowerCase();
-        console.log(commonName);
         if (!Object.hasOwn(uniquePlants, commonName)) {
             uniquePlants[commonName] = plant.id;
-            console.log(plant.id);
         }
     });
 
@@ -128,7 +126,10 @@ async function addPlant() {
     plantBox.style.display = "none";
     loading.style.display = "block";
 
+    console.log("start");
+
     try {
+        console.log("waiting");
         const details = await getPlantDetails(speciesID);
         const guide = await getCareGuide(speciesID);
         console.log(JSON.stringify(details));
