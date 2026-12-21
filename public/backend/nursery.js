@@ -223,7 +223,7 @@ function addPlantCard(plant) {
     sunlightDetails.style.display = "none";
 
     const sunlightButton = document.createElement("button");
-    /* if i have time ill make the button fun sunlightButton.class =  */
+    sunlightButton.className = "button-28";
     sunlightButton.textContent = "Show More";
 
     sunlightButton.addEventListener("click", () => {
@@ -248,7 +248,7 @@ function addPlantCard(plant) {
     waterDetails.style.display = "none";
 
     const waterButton = document.createElement("button");
-    /* if i have time ill make the button fun waterButton.class =  */
+    waterButton.className = "button-28";
     waterButton.textContent = "Show More";
 
     waterButton.addEventListener("click", () => {
@@ -273,7 +273,7 @@ function addPlantCard(plant) {
     pruneDetails.style.display = "none";
 
     const pruneButton = document.createElement("button");
-    /* if i have time ill make the button fun pruneButton.class =  */
+    pruneButton.className = "button-28";
     pruneButton.textContent = "Show More";
 
     pruneButton.addEventListener("click", () => {
