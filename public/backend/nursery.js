@@ -1,3 +1,7 @@
+/*import*/
+import Swiper from 'swiper';
+import 'swiper/css';
+
 /*all API information*/
 const plants_url = `/api/plantslist`;
 const details_url = "/api/plantsdetails/";
@@ -123,16 +127,18 @@ async function addPlant() {
     plantBox.style.display = "none";
     loading.style.display = "block";
 
-    console.log("start");
-
     try {
-        console.log("waiting");
         const details = await getPlantDetails(speciesID);
         const guide = await getCareGuide(speciesID);
-        console.log(JSON.stringify(details));
-        console.log(JSON.stringify(guide));
 
         /*create an object for the plant with all appropriate details*/
+        console.log(JSON.stringify(guide));
+        console.log("how is this thing laid out");
+        console.log(JSON.stringify(guide.section));
+        console.log("please");
+        console.log(JSON.stringify(guide.section[0]));
+        console.log("you;ve got it");
+        console.log(JSON.stringify(guide.section[0].description));
         const plant = {
             species_id: Number(speciesID),
             nickname: nickname,
