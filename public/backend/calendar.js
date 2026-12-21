@@ -79,7 +79,7 @@ async function addTask() {
     }
 }
 
-// Load the plants when the page opens
+/*load my plants wehn the page opens*/
 loadPlantOptions();
 
 /*get today in correct format*/
@@ -112,6 +112,6 @@ const plantSchedule = Schedule(
         type: "week",
         value: getToday(),
         grid: 30,
-        data: exampleTasks
+        data: ""
     }
 );
