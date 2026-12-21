@@ -109,7 +109,7 @@ app.get('/plant', async (req, res) => {
 
     try {
         const { data, error } = await supabase
-            .from('Plants')
+            .from('plants')
             .select('*')
             .order('created_at', { ascending: true });
 
@@ -184,7 +184,7 @@ app.delete('/plants', async (req, res) => {
         }
 
         const { error } = await supabase
-            .from('Plants')
+            .from('plants')
             .delete()
             .eq('id', id);
 
