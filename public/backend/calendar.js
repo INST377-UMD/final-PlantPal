@@ -98,20 +98,20 @@ function getToday() {
     return `${year}-${month}-${day}`;
 }
 
-console.log("Today's date:", getToday());
-console.log("Browser date:", new Date().toString());
 /*initialize calendar*/
 const plantSchedule = Schedule(
     document.getElementById("plantSchedule"),
     {
         type: "week",
+        weekly: false,
         value: '2026-12-21',
         grid: 30,
         data: []
     }
 );
-console.log("CalendarJS date:", plantSchedule.value);
-console.log("Expected date: 2026-12-21");
+console.log("Weekly mode:", plantSchedule.weekly);
+console.log("Schedule type:", plantSchedule.type);
+console.log("Schedule value:", plantSchedule.value);
 
 
 /*category colors*/
