@@ -133,7 +133,7 @@ async function addPlant() {
             nickname: nickname,
             common_name: details.common_name,
             scientific_name: details.scientific_name.join(", "),
-            image: details.default_image.thumbnail,
+            image: details.default_image.thumbnail || "https://cdn-icons-png.flaticon.com/512/5717/5717878.png",
             sunlight: details.sunlight.join(", "),
             watering: details.watering,
             pruning: details.pruning_month.join(", "),
