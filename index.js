@@ -21,12 +21,15 @@ app.get('/', (req, res) => {
     res.sendFile('public/frontend/home.html', { root: __dirname });
 });
 
+
+/*get api links for plant data*/
+/*theres three...*/
+/*one*/
 app.get('/api/plantslist', async (req, res) => {
     try {
         const page = req.query.page || 1;
-        const indoor = req.query.indoor || 1;
 
-        const url = `https://perenual.com/api/v2/species-list?key=${plantAPIKey}&indoor=${indoor}&page=${page}`;
+        const url = `https://perenual.com/api/v2/species-list?key=${plantAPIKey}&indoor=1&page=${page}`;
         const response = await fetch(url);
         const result = await response.json();
 
@@ -41,12 +44,12 @@ app.get('/api/plantslist', async (req, res) => {
         });
     }
 });
-
+/*two*/
 app.get('/api/plantscare', async (req, res) => {
     try {
-        const page = req.query.page || 1;
+        const speciesID = req.query.speciesID;
 
-        const url = `https://perenual.com/api/v2/species/details/${plantAPIKey}`;
+        const url = `https://perenual.com/api/v2/species/details/?species_id=${speciesID}&key=${plantAPIKey}`;
 
         const response = await fetch(url);
         const result = await response.json();
@@ -58,12 +61,12 @@ app.get('/api/plantscare', async (req, res) => {
         res.status(500).json({ message: 'Unable to retrieve plants.' });
     }
 });
-
+/*three*/
 app.get('/api/plantsguide', async (req, res) => {
     try {
         const page = req.query.page || 1;
 
-        const url = `https://perenual.com/api/species-care-guide-list${plantAPIKey}`;
+        const url = `https://perenual.com/api/species-care-guide-list`;
 
         const response = await fetch(url);
         const result = await response.json();
@@ -76,6 +79,7 @@ app.get('/api/plantsguide', async (req, res) => {
     }
 });
 
+/*
 app.get('/profiles', async (req, res) => {
     console.log('Attempting to get all Users');
 
@@ -94,6 +98,110 @@ app.get('/profiles', async (req, res) => {
 
 app.listen(port, ()=> {
     console.log(`App is available on port: ${port}`);
+}); */
+
+/*this is for editing supabase, post, delete, get*/
+/*get*/
+app.get('/plant', async (req, res) => {
+
+    try {
+        const { data, error } = await supabase
+            .from('Plants')
+            .select('*')
+            .order('created_at', { ascending: true });
+
+        if (error) throw error;
+
+        res.json(data);
+
+    } catch (error) {
+
+        console.error(error);
+
+        res.status(500).json({
+            message: "Unable to retrieve saved plants."
+        });
+    }
+});
+/*post*/
+app.post('/plant', async (req, res) => {
+
+    try {
+        const plant = req.body;
+
+        if (!plant.species_id || !plant.nickname) {
+            return res.status(400).json({
+                message: "Nickname and species ID are required."
+            });
+        }
+
+        const { data, error } = await supabase
+            .from('Plants')
+            .insert([{
+                species_id: plant.species_id,
+                nickname: plant.nickname,
+                common_name: plant.common_name,
+                scientific_name: plant.scientific_name,
+                image: plant.image,
+                sunlight: plant.sunlight,
+                watering: plant.watering,
+                pruning: plant.pruning,
+                notes: plant.notes,
+                care: plant.care
+            }])
+            .select();
+
+        if (error) throw error;
+
+        res.status(201).json(data[0]);
+
+    } catch (error) {
+
+        console.error(error);
+
+        res.status(500).json({
+            message: "Unable to save plant."
+        });
+
+    }
+
+});
+/*delete*/
+app.delete('/plants', async (req, res) => {
+
+    try {
+
+        const id = req.params.id;
+
+        if (!/^\d+$/.test(id)) {
+            return res.status(400).json({
+                message: "Invalid plant ID."
+            });
+        }
+
+        const { error } = await supabase
+            .from('Plants')
+            .delete()
+            .eq('id', id);
+
+        if (error) throw error;
+
+        res.json({
+            message: "Plant successfully deleted."
+        });
+
+    } catch (error) {
+
+        console.error(error);
+
+        res.status(500).json({
+            message: "Unable to delete plant."
+        });
+
+    }
+
 });
 
-
+app.listen(port, () => {
+    console.log(`App is available on port: ${port}`);
+  });

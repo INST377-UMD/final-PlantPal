@@ -31,7 +31,7 @@
             </div>
 
             <div class="box" id="plantBox">
-                <form id="plantForm" onSubmit="return addPlant()">
+                <form id="plantForm" onSubmit="return doPlants()">
                     <p style="font-weight: bold">Please input all of your plant's information:</p>
 
                     <label for="name">Nickname:</label><br>
@@ -85,14 +85,11 @@
         document.getElementById("plantForm").reset();
         });
 
-        function addPlant() {
+        function doPlants() {
             document.getElementById("plantBox").setAttribute("style", "display: none");
             document.getElementById("loading").setAttribute("style", "");
-            const nickname = document.getElementById("name").value;
-            const type = document.getElementById("type").value;
-            const light = document.getElementById("light").value;
-            const water = document.getElementById("water").value;
-            const notes = document.getElementById("notes").value;
+            
+            addPlant();
 
             return false;
         }
