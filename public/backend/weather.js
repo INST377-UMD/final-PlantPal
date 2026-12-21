@@ -1,3 +1,14 @@
+const latitude = localStorage.getItem("weatherLatitude");
+const longitude = localStorage.getItem("weatherLongitude");
+const location = localStorage.getItem("weatherLocation");
+
+if (!latitude || !longitude) {
+    return;
+} else {
+    getWeather(latitude, longitude, location);
+}
+
+
 async function getWeather(latitude, longitude, location) {
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,uv_index_max,weather_code,sunshine_duration,daylight_duration&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=auto&forecast_days=7`;
 
