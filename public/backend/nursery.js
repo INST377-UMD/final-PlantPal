@@ -129,9 +129,10 @@ async function addPlant() {
     loading.style.display = "block";
 
     try {
-
         const details = await getPlantDetails(speciesID);
         const guide = await getCareGuide(speciesID);
+        console.log(JSON.stringify(details));
+        console.log(JSON.stringify(guide));
 
         /*create an object for the plant with all appropriate details*/
         const plant = {
@@ -159,12 +160,9 @@ async function addPlant() {
 
         /*yay*/
         alert("Your plant has been added!");
-
     } catch (error) {
-
         console.error("Error adding plant:", error);
         alert("Unable to add your plant. Please try again.");
-
     } finally {
         /*set the right elements as (in)visible!*/
         loading.style.display = "none";
