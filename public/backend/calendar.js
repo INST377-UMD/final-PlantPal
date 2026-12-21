@@ -37,7 +37,7 @@ async function loadPlantOptions() {
 }
 
 /*the due date can be no later than today unless ur a time traveller*/
-document.getElementById("due-date").min =
+document.getElementById("dueDate").min =
     new Date().toLocaleDateString("en-CA");
 
 /*add teh task to supabaseeee*/
