@@ -130,15 +130,15 @@ async function addPlant() {
         /*create an object for the plant with all appropriate details*/
         console.log(JSON.stringify(guide));
         console.log("how is this thing laid out");
-        console.log(JSON.stringify(guide.data));
+        //console.log(JSON.stringify(guide.data));
         console.log("please");
-        console.log(JSON.stringify(guide.data[0]));
+        console.log(JSON.stringify(guide[0]));
         console.log("you;ve got it");
-        console.log(JSON.stringify(guide.data[0].section));
+        console.log(JSON.stringify(guide[0].section));
         console.log("so close");
-        console.log(JSON.stringify(guide.data[0].section[0]));
+        console.log(JSON.stringify(guide[0].section[0]));
         console.log("one more level");
-        console.log(JSON.stringify(guide.data[0].section[0].description));
+        console.log(JSON.stringify(guide[0].section[0].description));
         const plant = {
             species_id: Number(speciesID),
             nickname: nickname,
