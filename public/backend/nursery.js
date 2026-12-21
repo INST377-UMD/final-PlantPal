@@ -226,7 +226,7 @@ function addPlantCard(plant) {
     const sunlightText = document.createElement("p");
     const sunlightLabel = document.createElement("h3");
     sunlightLabel.innerHTML = '<i class="fa-solid fa-sun"></i> Sunlight Requirements:';
-    sunlightText.textContent = plant.sunlight;
+    sunlightText.textContent = titleCase(plant.sunlight);
 
     const sunlightDetails = document.createElement("p");
     sunlightDetails.textContent = plant.care_detailed.sunlight;
