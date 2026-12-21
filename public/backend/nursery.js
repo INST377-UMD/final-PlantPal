@@ -66,27 +66,20 @@ async function loadPlants() {
         }
     });
 
-    /*sort alphabetically bc its easier*/
-    const plants = Object.keys(uniquePlants);
-    const ids = Object.values(uniquePlants);
-
-    plants.sort((a, b) =>
-        a.localeCompare(b)
+    /*sort alphabetically while keeping names and IDs together*/
+    const plants = Object.entries(uniquePlants).sort((a, b) =>
+        a[0].localeCompare(b[0])
     );
 
     dropdown.innerHTML = '<option value="">Select your plant</option>';
 
-    let counter = 0;
-    plants.forEach(plant => {
+    plants.forEach(([plant, id]) => {
         const option = document.createElement("option");
 
-        option.value = ids[counter];
-        option.textContent = titleCase(plants[counter]);
+        option.value = id;
+        option.textContent = titleCase(plant);
 
         dropdown.appendChild(option);
-
-        counter++;
-
     });
 } 
 
