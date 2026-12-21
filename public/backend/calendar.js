@@ -104,14 +104,17 @@ const plantSchedule = Schedule(
     {
         type: "week",
         weekly: true,
-        value: '2026-12-21',
+        value: getToday(),
         grid: 30,
         data: []
     }
 );
-console.log("Weekly mode:", plantSchedule.weekly);
-console.log("Schedule type:", plantSchedule.type);
-console.log("Schedule value:", plantSchedule.value);
+const testDate = new Date(2026, 11, 21);
+
+console.log("JavaScript weekday:", testDate.getDay());
+console.log("JavaScript weekday name:",
+    testDate.toLocaleDateString("en-US", { weekday: "long" })
+);
 
 
 /*category colors*/
