@@ -300,7 +300,8 @@ function displayTaskList() {
             taskName,
             plantName,
             category,
-            dueDate
+            dueDate,
+            deleteButton
         );
 
         taskList.appendChild(taskItem);
