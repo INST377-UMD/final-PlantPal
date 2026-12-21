@@ -208,7 +208,8 @@ function addPlantCard(plant) {
     image.className = "plant-image";
 
     /*add the plant's scientific and common names below*/
-    const scientific = document.createElement("p");
+    const scientific = document.createElement("h3");
+    scientific.className = "care-section";
     scientific.innerHTML = `<i class="fa-solid fa-seedling"></i> Plant Species: ${titleCase(plant.common_name)} (${titleCase(plant.scientific_name)})`;
 
     /*list the basic care information along with detailed 'show more' button for all sections*/
@@ -301,7 +302,8 @@ function addPlantCard(plant) {
     );
 
     /*finally, user inputted notes*/
-    const notes = document.createElement("p");
+    const notes = document.createElement("h3");
+    notes.className = "care-section";
     notes.innerHTML = `<i class="fa-solid fa-note-sticky"></i> My Notes: ${plant.notes}`;
 
     // Delete button.
