@@ -93,7 +93,7 @@ main {
 .box {
     width: 90%;
     padding: 10px;
-    margin-top: 0;
+    margin-top: 30px;
     background-color: rgb(232, 255, 241);
     color: #04AA6D;
     font-family: Georgia, 'Times New Roman', Times, serif;
