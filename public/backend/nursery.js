@@ -199,7 +199,7 @@ function addPlantCard(plant) {
 
     /*heading is the nickname given*/
     const heading = document.createElement("h2");
-    heading.textContent = plant.nickname;
+    heading.innerHTML = `<i class="fa-solid fa-leaf"></i> ${plant.nickname}`;
 
     /*image should be directly below and will be the focal point of the card*/
     const image = document.createElement("img");
@@ -209,12 +209,15 @@ function addPlantCard(plant) {
 
     /*add the plant's scientific and common names below*/
     const scientific = document.createElement("p");
-    scientific.textContent = `${titleCase(plant.common_name)} (${titleCase(plant.scientific_name)})`;
+    scientific.innerHTML = `<i class="fa-solid fa-seedling"></i> Plant Species: ${titleCase(plant.common_name)} (${titleCase(plant.scientific_name)})`;
 
     /*list the basic care information along with detailed 'show more' button for all sections*/
     /*sunlight*/
     const sunlightSection = document.createElement("div");
+    sunlightSection.className = "care-section";
     const sunlightText = document.createElement("p");
+    const sunlightLabel = document.createElement("h3");
+    sunlightLabel.innerHTML = '<i class="fa-solid fa-sun"></i> Sunlight Requirements';
     sunlightText.textContent = plant.sunlight;
 
     const sunlightDetails = document.createElement("p");
@@ -233,13 +236,17 @@ function addPlantCard(plant) {
     });
 
     sunlightSection.append(
+        sunlightLabel,
         sunlightText,
         sunlightDetails,
         sunlightButton
     );
     /*watering*/
     const waterSection = document.createElement("div");
+    waterSection.className = "care-section";
     const waterText = document.createElement("p");
+    const waterLabel = document.createElement("h3");
+    waterLabel.innerHTML = '<i class="fa-solid fa-droplet"></i> Watering Requirements';
     waterText.textContent = plant.watering;
 
     const waterDetails = document.createElement("p");
@@ -258,13 +265,17 @@ function addPlantCard(plant) {
     });
 
     waterSection.append(
+        waterLabel,
         waterText,
         waterDetails,
         waterButton
     );
     /*pruning*/
     const pruneSection = document.createElement("div");
+    pruneSection.className = "care-section";
     const pruneText = document.createElement("p");
+    const pruneLabel = document.createElement("h3");
+    pruneLabel.innerHTML = '<i class="fa-solid fa-scissors"></i> Pruning Requirements';
     pruneText.textContent = plant.pruning;
 
     const pruneDetails = document.createElement("p");
@@ -283,6 +294,7 @@ function addPlantCard(plant) {
     });
 
     pruneSection.append(
+        pruneLabel,
         pruneText,
         pruneDetails,
         pruneButton
@@ -290,13 +302,13 @@ function addPlantCard(plant) {
 
     /*finally, user inputted notes*/
     const notes = document.createElement("p");
-    notes.textContent = `My Notes: ${plant.notes}`;
+    notes.innerHTML = `<i class="fa-solid fa-note-sticky"></i> My Notes: ${plant.notes}`;
 
     // Delete button.
     const deleteButton = document.createElement("button");
     deleteButton.type = "button";
     deleteButton.className = "button-28";
-    deleteButton.textContent = "Remove Plant";
+    deleteButton.innerHTML = '<i class="fa-solid fa-trash-can"></i> Remove Plant';
 
     deleteButton.addEventListener("click", async () => {
         const confirmDelete = confirm(

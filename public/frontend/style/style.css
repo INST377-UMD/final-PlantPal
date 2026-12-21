@@ -232,6 +232,23 @@ main {
     margin: 5px 0 10px;
 }
 
+.plant-card i {
+    color: #04AA6D;
+    margin-right: 6px;
+}
+
+.care-section h3 {
+    color: #007444;
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.care-section {
+    margin: 15px 0;
+    padding: 10px;
+    border-bottom: 1px solid #bbffa8;
+}
+
 .header {
     margin-bottom: 30px;
     display: flex;
