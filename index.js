@@ -49,7 +49,7 @@ app.get('/api/plantsdetails/:speciesID', async (req, res) => {
     try {
         const speciesID = req.params.speciesID;
 
-        const url = `https://perenual.com/api/v2/species/details/?species_id=${speciesID}&key=${plantAPIKey}`;
+        const url = `https://perenual.com/api/v2/species/details/${speciesID}?&key=${plantAPIKey}`;
 
         const response = await fetch(url);
         const result = await response.json();
@@ -66,9 +66,9 @@ app.get('/api/plantsdetails/:speciesID', async (req, res) => {
 /*three*/
 app.get('/api/plantsguide/:speciesID', async (req, res) => {
     try {
-        const page = req.params.speciesID;
+        const speciesID = req.params.speciesID;
 
-        const url = `https://perenual.com/api/species-care-guide-list`;
+        const url = `https://perenual.com/api/species-care-guide-list?key=${plantAPIKey}&species_id=${speciesID}`;
 
         const response = await fetch(url);
         const result = await response.json();
