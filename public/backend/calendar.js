@@ -69,13 +69,17 @@ async function addTask() {
 
         taskForm.reset();
 
-        // Restore the minimum date after resetting
+        /*reset minimum*/
         document.getElementById("dueDate").min =
             new Date().toLocaleDateString("en-CA");
+        /*yay*/
+        alert("Your task has been added!");
 
     } catch (error) {
         console.error(error);
         taskMessage.textContent = "There was an error saving your task.";
+    } finally {
+        loading.style.display = "none";
     }
 }
 
