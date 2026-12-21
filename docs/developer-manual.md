@@ -239,6 +239,95 @@ Deletes a saved plant from the Supabase database using its database ID.
 
 **Response:** Returns a confirmation message when the plant is successfully deleted.
 
+## **GET /task**
+
+Retrieves all tasks saved in the PlantPal Supabase database.
+
+**Method:** GET
+
+**Parameters:** None
+
+**Response:** Returns a collection of saved task records, including each task's ID, associated plant ID, task category, task name, due date, completion status, notes, user ID, and creation timestamp.
+
+**Error Responses:**
+- **500 Internal Server Error:** Unable to retrieve saved tasks.
+
+---
+
+## **POST /task**
+
+Creates and saves a new task in the PlantPal Supabase database.
+
+**Method:** POST
+
+**Parameters:** Requires a JSON request body containing the following fields:
+
+| Parameter | Description | Required |
+|---|---|---|
+| `plant_id` | ID of the plant associated with the task. | Yes |
+| `category` | Category of the task (e.g., watering, pruning, fertilizing). | Yes |
+| `name` | Name or description of the task. | Yes |
+| `due_date` | Date the task should be completed. | Yes |
+| `complete` | Boolean indicating whether the task is completed. | Yes |
+| `notes` | Additional notes associated with the task. | Yes can be null |
+
+**Response:** Returns the newly created task record, including its automatically generated ID and creation timestamp, along with the submitted task information.
+
+**Status Code:** 201 Created
+
+**Error Responses:**
+- **500 Internal Server Error:** Unable to save the task. The response may include additional database error details.
+
+---
+
+## **DELETE /task/:id**
+
+Deletes a task from the PlantPal Supabase database using its unique task ID.
+
+**Method:** DELETE
+
+**Parameters:**
+- `id` (URL parameter): The unique numeric ID of the task to be deleted.
+
+**Response:** Returns a confirmation message indicating that the task was successfully deleted.
+
+**Example:** `DELETE /task/12`
+
+**Error Responses:**
+- **400 Bad Request:** The provided task ID is invalid or is not numeric.
+- **500 Internal Server Error:** Unable to delete the task.
+
+---
+
+## **PATCH /task/:id**
+
+Updates the completion status of an existing task in the PlantPal Supabase database. This endpoint is used when a user checks off or unchecks a task in the calendar.
+
+**Method:** PATCH
+
+**Parameters:**
+- `id` (URL parameter): The unique numeric ID of the task to be updated.
+
+**Request Body:** Requires a JSON object containing:
+
+| Parameter | Description | Required |
+|---|---|---|
+| `complete` | Boolean indicating whether the task is completed (`true`) or incomplete (`false`). | Yes |
+
+**Example Request:**
+```json
+{
+    "complete": true
+}
+```
+
+**Response:** Returns the updated task record, including its updated completion status and other task information.
+
+**Error Responses:**
+- **400 Bad Request:** The task ID is invalid or the completion status is not a boolean.
+- **404 Not Found:** No task exists with the provided ID.
+- **500 Internal Server Error:** Unable to update the task.
+
 ### External API Services
 
 PlantPal also uses external APIs directly for weather functionality.
