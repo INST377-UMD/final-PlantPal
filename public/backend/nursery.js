@@ -341,8 +341,8 @@ function addPlantCard(plant) {
                 throw new Error("Unable to delete plant.");
             }
 
-            /*remove the actual card*/
-            swiper.removeSlide(swiper.slides.indexOf(slide));
+            /*remove the actual card by just readding the slides*/
+            await loadPlantData();
         } catch (error) {
             console.error(error);
             alert("Unable to delete plant.");
