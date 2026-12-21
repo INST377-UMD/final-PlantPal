@@ -60,7 +60,11 @@ app.get('/api/plantsdetails/:speciesID', async (req, res) => {
     } catch (error) {
         console.error("Details API error:", error);
         res.status(500).json({
-            message: "Unable to retrieve plant details."
+            message: "Unable to save plant.",
+            error: error.message,
+            details: error.details,
+            hint: error.hint,
+            code: error.code
         });
     }
 });
