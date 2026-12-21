@@ -1,7 +1,3 @@
-/*import*/
-import Swiper from 'swiper';
-import 'swiper/css';
-
 /*all API information*/
 const plants_url = `/api/plantslist`;
 const details_url = "/api/plantsdetails/";
