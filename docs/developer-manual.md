@@ -3,7 +3,7 @@
 ## 1. Project Overview
 
 
-PlantPal is a web application designed to help plant enjoyers of varying skill levels keep track of their plants in one place. 
+PlantPal is a web application designed to help plant enjoyers of varying skill levels keep track of their plants in one place.  It incorporates weather, planning, and care needs.  Users can select the type of plant that they have and the app will automatically save their plant to their nursery along with detailed care information on pruning, sunlight, and watering.  They may also check weather forecasts for their area to see if plants should be moved inside or outside based on weather and care needs.  Finally, users may add care tasks to their calendar to make them easier to keep track of.  Users can see a summary of all this information on the home page!
 
 ## 2. Project Structure
 final-PlantPal/
