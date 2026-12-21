@@ -2,7 +2,7 @@
 const plants_url = `/api/plantslist`;
 const details_url = "/api/plantsdetails/";
 const guide_url = "/api/plantsguide/";
-const saved_url = "/plants";
+const saved_url = "/plant";
 
 /*swiper to display all our created plants*/
 const swiper = new Swiper(".swiper", {
@@ -165,7 +165,7 @@ async function addPlant() {
 
 /*actually upload the plant into the database*/
 async function createPlant(plant) {
-    await fetch(`/plant`, {
+    await fetch(saved_url, {
         method: 'POST',
         body: JSON.stringify({
             uid: "", /*idk if i have time for lo9gin functionality*/
@@ -374,7 +374,7 @@ function addPlantCard(plant) {
 async function loadPlantData() {
     try {
         /*get the existing plants*/
-        const response = await fetch('/plant');
+        const response = await fetch(saved_url);
 
         if (!response.ok) {
             throw new Error("Unable to retrieve saved plants.");

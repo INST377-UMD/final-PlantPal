@@ -70,7 +70,7 @@ async function addTask() {
         taskForm.reset();
 
         // Restore the minimum date after resetting
-        document.getElementById("due-date").min =
+        document.getElementById("dueDate").min =
             new Date().toLocaleDateString("en-CA");
 
     } catch (error) {
