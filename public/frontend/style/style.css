@@ -288,6 +288,49 @@ main {
 }
 
 
+.task-list-container {
+    background-color: rgb(232, 255, 241);
+    border: 3px solid #04AA6D;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px 0;
+    width: 95%;
+    box-sizing: border-box;
+}
+
+.task-list-container h2 {
+    color: #007444;
+    text-align: center;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px;
+    border-bottom: 1px solid #bbffa8;
+    flex-wrap: wrap;
+}
+
+.task-item input[type="checkbox"] {
+    accent-color: #04AA6D;
+    cursor: pointer;
+}
+
+.task-item span {
+    color: #007444;
+}
+
+.completed-task {
+    opacity: 0.55;
+}
+
+.completed-task span {
+    text-decoration: line-through;
+}
+
+
 /*I am so extra for no reason, this is formatting for cute plant footer*/
 .art-footer {
     margin-top: auto;

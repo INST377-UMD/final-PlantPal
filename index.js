@@ -288,7 +288,7 @@ app.delete('/task/:id', async (req, res) => {
         }
 
         const { error } = await supabase
-            .from('task')
+            .from('tasks')
             .delete()
             .eq('id', id);
 
@@ -309,6 +309,49 @@ app.delete('/task/:id', async (req, res) => {
     }
 
 });
+/*patch, check off task*/
+app.patch('/task/:id', async (req, res) => {
+    try {
+        const id = req.params.id;
+        const { complete } = req.body;
+
+        if (!/^\d+$/.test(id)) {
+            return res.status(400).json({
+                message: "Invalid task ID."
+            });
+        }
+
+        if (typeof complete !== "boolean") {
+            return res.status(400).json({
+                message: "Completion status must be true or false."
+            });
+        }
+
+        const { data, error } = await supabase
+            .from('tasks')
+            .update({ complete: complete })
+            .eq('id', id)
+            .select();
+
+        if (error) throw error;
+
+        if (!data.length) {
+            return res.status(404).json({
+                message: "Task not found."
+            });
+        }
+
+        res.json(data[0]);
+
+    } catch (error) {
+        console.error(error);
+
+        res.status(500).json({
+            message: "Unable to update task."
+        });
+    }
+});
+
 
 app.listen(port, () => {
     console.log(`App is available on port: ${port}`);
