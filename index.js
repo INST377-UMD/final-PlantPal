@@ -45,7 +45,7 @@ app.get('/api/plantslist', async (req, res) => {
     }
 });
 /*two*/
-app.get('/api/plantsdetails', async (req, res) => {
+app.get('/api/plantsdetails/:speciesID', async (req, res) => {
     try {
         const speciesID = req.query.speciesID;
 
@@ -62,7 +62,7 @@ app.get('/api/plantsdetails', async (req, res) => {
     }
 });
 /*three*/
-app.get('/api/plantsguide', async (req, res) => {
+app.get('/api/plantsguide/:speciesID', async (req, res) => {
     try {
         const page = req.query.page || 1;
 
