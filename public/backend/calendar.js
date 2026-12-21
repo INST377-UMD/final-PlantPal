@@ -8,7 +8,7 @@ const taskMessage = document.getElementById("taskMessage");
 
 /*more backend stuff :/// */
 const plant_url = "/plant";
-const task_url = "/tasks";
+const task_url = "/task";
 
 /*put all the plants in my nursery into the task dropdown*/
 async function loadPlantOptions() {
