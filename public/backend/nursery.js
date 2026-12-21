@@ -138,7 +138,7 @@ async function addPlant() {
             watering: details.watering,
             pruning: details.pruning_month.join(", "),
             notes: notes,
-            care: {
+            care_detailed: {
                 pruning: guide[0].section[0].description,
                 sunlight: guide[0].section[1].description,
                 watering: guide[0].section[2].description
@@ -179,7 +179,7 @@ async function createPlant(plant) {
             watering: plant.watering,
             pruning: plant.pruning,
             notes: plant.notes,
-            care_detailed: plant.care
+            care_detailed: plant.care_detailed
         }),
         headers: {
         'content-type': 'application/json',

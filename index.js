@@ -8,6 +8,7 @@ const port = 3000;
 dotenv.config();
 
 app.use(bodyParser.json());
+app.use(express.json());
 app.use(express.static(__dirname + '/public'));
 
 //initialize
@@ -140,6 +141,7 @@ app.post('/plant', async (req, res) => {
         const { data, error } = await supabase
             .from('Plants')
             .insert([{
+                uid: null,
                 species_id: plant.species_id,
                 nickname: plant.nickname,
                 common_name: plant.common_name,
@@ -149,7 +151,7 @@ app.post('/plant', async (req, res) => {
                 watering: plant.watering,
                 pruning: plant.pruning,
                 notes: plant.notes,
-                care: plant.care
+                care_detailed: plant.care_detailed
             }])
             .select();
 
