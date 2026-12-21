@@ -2,11 +2,8 @@
 
 ## 1. Project Overview
 
-NASA Explorer is a web application that allows users to explore NASA astronomy pictures, search for pictures by date, save favorites, and learn about space.
 
-The application uses a frontend built with HTML, CSS, and JavaScript. Its backend uses Node.js and Express. Supabase is used to store saved favorite pictures.
-
-The application also uses Chart.js to display saved picture statistics and Swiper.js to create an interactive favorites carousel.
+PlantPal is a web application designed to help plant enjoyers of varying skill levels keep track of their plants in one place. 
 
 ## 2. Project Structure
 final-PlantPal/
