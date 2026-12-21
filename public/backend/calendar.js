@@ -107,7 +107,7 @@ function getFutureDate(days) {
 
 // Create the weekly calendar
 const plantSchedule = Schedule(
-    document.getElementById("plant-schedule"),
+    document.getElementById("plantSchedule"),
     {
         type: "week",
         value: getToday(),
