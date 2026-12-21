@@ -153,12 +153,12 @@ main {
 .swiper-slide {
     height: auto;
     display: flex;
-    align-items: stretch;
+    align-items: center;
 }
 
 .swiper {
-    width: 100%;
-    padding: 20px 0;
+    width: 60%;
+    padding: 20px;
 }
 
 /*plant cards*/

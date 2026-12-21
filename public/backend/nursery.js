@@ -159,7 +159,6 @@ async function addPlant() {
     } finally {
         /*set the right elements as (in)visible!*/
         loading.style.display = "none";
-        plantBox.style.display = "block";
     }
 
 }
