@@ -110,6 +110,8 @@ const plantSchedule = Schedule(
         data: []
     }
 );
+console.log("CalendarJS date:", plantSchedule.value);
+console.log("Expected date: 2026-12-21");
 
 
 /*category colors*/
@@ -163,20 +165,45 @@ function getPlantNickname(plantId) {
 
 /*juicy turn tasks onto actual calendar*/
 function createCalendarTasks() {
-    const calendarEvents = savedTasks.map(task => {
-        const color = categoryColors[task.task_category.toLowerCase()];
-        const plantName = getPlantNickname(task.plant_id);
+    /*they were overlapping on the same day so now they get to stick together*/
+    const tasksByDate = {};
 
-        return {
-            guid: String(task.id),
-            title: `${task.task_name} - ${plantName}`,
-            date: task.due_date,
-            start: "09:00",
-            end: "09:30",
-            color: color
-        };
+    /*add the new bseties to their lsits*/
+    savedTasks.forEach(task => {
+        if (!tasksByDate[task.due_date]) {
+            tasksByDate[task.due_date] = [];
+        }
+
+        tasksByDate[task.due_date].push(task);
     });
 
+    /*create a list of events*/
+    const calendarEvents = [];
+
+    Object.entries(tasksByDate).forEach(([date, tasks]) => {
+        tasks.forEach((task, index) => {
+            /*if theyre on the same day they get diff spots 30 min apart*/
+            const startMinutes = 9 * 60 + (index * 30);
+            const endMinutes = startMinutes + 30;
+
+            const formatTime = (minutes) => {
+                const hours = String(Math.floor(minutes / 60)).padStart(2, "0");
+                const mins = String(minutes % 60).padStart(2, "0");
+
+                return `${hours}:${mins}`;
+            };
+            /*actually add it*/
+            calendarEvents.push({
+                guid: String(task.id),
+                title: `${task.task_name} - ${getPlantNickname(task.plant_id)}`,
+                date: date,
+                start: formatTime(startMinutes),
+                end: formatTime(endMinutes),
+                color: categoryColors[task.task_category.toLowerCase()]
+            });
+        });
+    });
+    /*done*/
     plantSchedule.setData(calendarEvents);
 }
 
@@ -225,7 +252,7 @@ function displayTaskList() {
 
         /*category color*/
         category.style.color =
-            categoryColors[task.task_category.toLowerCase()] || "#64748B";
+            categoryColors[task.task_category.toLowerCase()];
 
         /*completed task styling*/
         if (task.complete) {
