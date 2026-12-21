@@ -3,8 +3,8 @@ const { Schedule } = calendarjs;
 
 /*pull all values from form*/
 const taskForm = document.getElementById("taskForm");
-const plantSelect = document.getElementById("plant-select");
-const taskMessage = document.getElementById("task-message");
+const plantSelect = document.getElementById("plantSelect");
+const taskMessage = document.getElementById("taskMessage");
 
 /*more backend stuff :/// */
 const plant_url = "/plant";
