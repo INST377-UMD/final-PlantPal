@@ -45,7 +45,7 @@ app.get('/api/plantslist', async (req, res) => {
     }
 });
 /*two*/
-app.get('/api/plantscare', async (req, res) => {
+app.get('/api/plantsdetails', async (req, res) => {
     try {
         const speciesID = req.query.speciesID;
 
