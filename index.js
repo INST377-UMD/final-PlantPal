@@ -175,7 +175,7 @@ app.post('/plant', async (req, res) => {
 
 });
 /*delete*/
-app.delete('/plants', async (req, res) => {
+app.delete('/plants/:id', async (req, res) => {
 
     try {
 

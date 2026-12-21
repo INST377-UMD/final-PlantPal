@@ -2,7 +2,7 @@
 const plants_url = `/api/plantslist`;
 const details_url = "/api/plantsdetails/";
 const guide_url = "/api/plantsguide/";
-const saved_url = "/plant";
+const saved_url = "/plants";
 
 /*swiper to display all our created plants*/
 const swiper = new Swiper(".swiper", {
