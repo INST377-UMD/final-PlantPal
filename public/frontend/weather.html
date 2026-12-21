@@ -114,7 +114,10 @@
 
             getWeather(coords[0].latitude, coords[0].longitude, lo);
             });
-            
+            localStorage.setItem("weatherLatitude", coords[0].latitude);
+            localStorage.setItem("weatherLongitude", coords[0].longitude);
+            localStorage.setItem("weatherLocation", lo);
+                        
             return false;
         }
       </script>
