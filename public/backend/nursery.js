@@ -60,6 +60,8 @@ async function loadPlants() {
 
     allPlants.forEach(plant => {
         if (!plant.common_name) return;
+        /*cant pay for the premium version*/
+        if (plant.id > 3000) return;   
         const commonName = plant.common_name.trim().toLowerCase();
         if (!Object.hasOwn(uniquePlants, commonName)) {
             uniquePlants[commonName] = plant.id;
