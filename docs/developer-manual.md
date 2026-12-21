@@ -283,6 +283,18 @@ The plants table contains the following information:
 | care_detailed | Detailed care for sunlight, watering, and pruning if users desire more information |
 | scientific_name | scientific plant name |
 
+The tasks table contains the following information:
+
+| id | Unique task record ID |
+| created_at | Date the task was added to the calendar |
+| uid | User ID associated with the plant (added for login functionality that has not been implemented) |
+| plant_id | API id for the selected plant species that is being assigned a task |
+| task_name | Name of the specific task to be done |
+| task_category | Category of the task (e.g. watering, pruning) |
+| due_date | Date the task must be completed by (appears on calendar) |
+| complete | Boolean to indicate task's completeness |
+| notes | Notes on task inputted by user |
+
 
 ## 9. Testing
 
@@ -302,6 +314,7 @@ The following manual tests can be used to verify application functionality.
 - Calendar.js and Swiper.js require an internet connection because they are loaded from external CDNs.
 - Supabase must be configured correctly for plant nursery functionality to work.
 - The project currently requires automated testing and is not automated.
+- Calendar.js has an issue with the date rendering.  Weekdays show up on the correct columns but the day number is incorrect (it is skewed up one).  This is a bug in calendar.js and can be 'fixed' by electing not to display the day number.
 
 ## 11. Future Improvements
 

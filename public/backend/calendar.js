@@ -231,6 +231,39 @@ function displayTaskList() {
         checkbox.type = "checkbox";
         checkbox.checked = task.complete;
 
+        /*delete button*/
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "button-28";
+        deleteButton.innerHTML = '<i class="fa-solid fa-trash-can"></i>';
+
+        /*delete task from supabase*/
+        deleteButton.addEventListener("click", async () => {
+
+            const confirmDelete = confirm(
+                `Are you sure you want to delete "${task.task_name}"?`
+            );
+
+            if (!confirmDelete) return;
+
+            try {
+                const response = await fetch(`${task_url}/${task.id}`, {
+                    method: "DELETE"
+                });
+
+                if (!response.ok) {
+                    throw new Error("Unable to delete task.");
+                }
+
+                /*refresh calendar and task list*/
+                await loadTasks();
+
+            } catch (error) {
+                console.error(error);
+                alert("Unable to delete task. Please try again.");
+            }
+        });
+
         /*task name*/
         const taskName = document.createElement("span");
         taskName.textContent = task.task_name;
