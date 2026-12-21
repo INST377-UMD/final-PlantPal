@@ -370,7 +370,7 @@ async function loadPlantData() {
                 watering: plant.watering,
                 pruning: plant.pruning,
                 notes: plant.notes,
-                care: plant.care_detailed
+                care_detailed: plant.care_detailed
             };
             addPlantCard(plantData);
         });
