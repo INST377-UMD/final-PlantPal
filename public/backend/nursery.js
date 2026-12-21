@@ -128,17 +128,6 @@ async function addPlant() {
         const guide = await getCareGuide(speciesID);
 
         /*create an object for the plant with all appropriate details*/
-        console.log(JSON.stringify(guide));
-        console.log("how is this thing laid out");
-        //console.log(JSON.stringify(guide.data));
-        console.log("please");
-        console.log(JSON.stringify(guide[0]));
-        console.log("you;ve got it");
-        console.log(JSON.stringify(guide[0].section));
-        console.log("so close");
-        console.log(JSON.stringify(guide[0].section[0]));
-        console.log("one more level");
-        console.log(JSON.stringify(guide[0].section[0].description));
         const plant = {
             species_id: Number(speciesID),
             nickname: nickname,
@@ -150,9 +139,9 @@ async function addPlant() {
             pruning: details.pruning_month.join(", "),
             notes: notes,
             care: {
-                pruning: guide.section[0].description,
-                sunlight: guide.section[1].description,
-                watering: guide.section[2].description
+                pruning: guide[0].section[0].description,
+                sunlight: guide[0].section[1].description,
+                watering: guide[0].section[2].description
             }
         };
 
