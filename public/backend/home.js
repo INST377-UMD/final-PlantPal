@@ -142,7 +142,7 @@ async function loadHomeWeather() {
 
         // Display today's weather
         weatherSummary.innerHTML = `
-            <h3>Today</h3>
+            <h3>${location}</h3>
             <p>${getToday()}</p>
 
             <i class="fa-solid ${icon} weather-icon"></i>
