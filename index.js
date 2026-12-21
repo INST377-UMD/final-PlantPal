@@ -139,7 +139,7 @@ app.post('/plant', async (req, res) => {
         }
 
         const { data, error } = await supabase
-            .from('Plants')
+            .from('plants')
             .insert([{
                 uid: null,
                 species_id: plant.species_id,
