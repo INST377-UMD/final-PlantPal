@@ -111,10 +111,12 @@
             fetch(url, {headers: {"X-Api-Key": "3I4COXO9C9mxgnxW4LqG8nZDcLeHoNIkNU7uuZR3"}})
             .then((response) => response.json())
             .then((coords) => {
+                const latitude = coords[0].latitude;
+                const longitude = coords[0].longitude;
 
-            getWeather(coords[0].latitude, coords[0].longitude, lo);
-            localStorage.setItem("weatherLatitude", coords[0].latitude);
-            localStorage.setItem("weatherLongitude", coords[0].longitude);
+            getWeather(latitude, longitude, lo);
+            localStorage.setItem("weatherLatitude", latitude);
+            localStorage.setItem("weatherLongitude", longitude);
             localStorage.setItem("weatherLocation", lo);
             });
                         
